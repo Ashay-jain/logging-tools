@@ -1,0 +1,11 @@
+all the yaml file are made with setting to add logging function
+
+go inside the elasticsearch pod and hit this command bin/elasticsearch-setup-passwords interactive
+This will prompt you to set passwords for:
+
+elastic (admin)
+
+kibana_system (used by Kibana to authenticate)
+
+logstash_system, etc.
+

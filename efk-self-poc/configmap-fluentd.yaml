@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: fluentd-namespace-filter
+  namespace: kube-logging  # Change if Fluentd runs elsewhere
+data:
+  filter-testing-namespace.conf: |
+    <filter kubernetes.**>
+      @type grep
+      <regexp>
+        key $.kubernetes.namespace_name
+        pattern ^testing$
+      </regexp>
+    </filter>
